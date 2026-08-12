@@ -333,9 +333,9 @@ table th {
 }
 
 /* ===== 9. 首页大图区域 ===== */
-#page-header {
-  background: linear-gradient(135deg, var(--cute-pink-light), var(--cute-mint-light), var(--cute-peach-light)) !important;
-}
+#page-header::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255,183,197,0.3), rgba(181,232,213,0.2), rgba(255,212,184,0.3)); z-index: 0; pointer-events: none; }
+#page-header { position: relative; }
+#page-header > * { position: relative; z-index: 1; }
 
 #site-info {
   font-family: var(--cute-font-heading);
@@ -495,6 +495,4 @@ hr::before {
   border-color: rgba(255,183,197,0.08) !important;
 }
 
-[data-theme="dark"] #page-header {
-  background: linear-gradient(135deg, rgba(255,183,197,0.08), rgba(181,232,213,0.06)) !important;
-}
+[data-theme="dark"] #page-header::before { background: linear-gradient(135deg, rgba(255,183,197,0.12), rgba(181,232,213,0.08)); }
