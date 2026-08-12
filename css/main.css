@@ -225,7 +225,7 @@ body {
   background: var(--body-bg-color);
   box-sizing: border-box;
   color: var(--text-color);
-  font-family: Lato, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 1em;
   line-height: 2;
   min-height: 100%;
@@ -238,7 +238,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: Lato, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: Noto Sans SC, Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-weight: bold;
   line-height: 1.5;
   margin: 30px 0 15px;
@@ -636,13 +636,11 @@ hue-6-2: #e6c07b
   padding: 2px 6px;
   position: absolute;
   transition: opacity 0.2s ease-in-out;
-  background-color: #eee;
-  background-image: linear-gradient(#fcfcfc, #eee);
-  border: 1px solid #d5d5d5;
-  border-radius: 3px;
+  background: #fff;
+  border: 0;
   font-size: 0.8125em;
-  right: 4px;
-  top: 8px;
+  right: 0;
+  top: 0;
 }
 code,
 kbd,
@@ -676,7 +674,7 @@ pre .caption a:hover {
 }
 pre,
 code {
-  font-family: consolas, Menlo, monospace, 'PingFang SC', 'Microsoft YaHei';
+  font-family: JetBrains Mono, consolas, Menlo, monospace, 'PingFang SC', 'Microsoft YaHei';
 }
 code {
   border-radius: 3px;
@@ -1247,7 +1245,7 @@ pre code {
   color: var(--brand-hover-color);
 }
 .site-title {
-  font-family: Lato, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 1.375em;
   font-weight: normal;
   line-height: 1.5;
@@ -1418,7 +1416,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #75e247;
+    background: #63ff29;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -1769,6 +1767,30 @@ pre code {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.sidebar-post-related {
+  font-size: 0.8125em;
+  padding: 18px 0 0 0;
+}
+.popular-posts {
+  margin: 0;
+  padding: 1em 0;
+  text-align: left;
+}
+.popular-posts .popular-posts-item {
+  display: block;
+}
+.popular-posts .popular-posts-item .popular-posts-link {
+  border-bottom: 0;
+  display: block;
+  padding: 5px 20px;
+  transition: background 0.2s ease-in-out;
+}
+.popular-posts .popular-posts-item .popular-posts-link:hover {
+  background: var(--menu-item-bg-color);
+}
+.popular-posts .popular-posts-item .popular-posts-time {
+  color: #999;
+}
 .footer {
   color: #999;
   font-size: 0.875em;
@@ -2046,7 +2068,7 @@ pre code {
   width: 4px;
 }
 .post-body {
-  font-family: Lato, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: Noto Sans SC, Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   overflow-wrap: break-word;
 }
 @media (min-width: 1200px) {
@@ -2235,7 +2257,7 @@ pre code {
 }
 .posts-expand .post-meta-container {
   color: #999;
-  font-family: Lato, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: Noto Sans SC, Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 0.75em;
   margin-top: 3px;
 }
@@ -2312,6 +2334,24 @@ pre code {
 }
 .post-block:last-of-type .post-eof {
   display: none;
+}
+.post-copyright ul {
+  list-style: none;
+  overflow: hidden;
+  padding: 0.5em 1em;
+  position: relative;
+  background: var(--card-bg-color);
+  border-left: 3px solid #ff2a2a;
+  margin: 1em 0 0;
+}
+.post-copyright ul::after {
+  content: '\f25e';
+  font-family: 'Font Awesome 7 Brands';
+  font-size: 200px;
+  opacity: 0.1;
+  position: absolute;
+  right: -50px;
+  top: -150px;
 }
 .post-tags {
   margin-top: 40px;
@@ -2949,5 +2989,109 @@ header.header {
   }
   .comments {
     padding: 10px 12px;
+  }
+}
+:root {
+  --brand-color: #37c6c0;
+  --brand-hover: #2daaa5;
+  --card-bg: #fff;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --card-hover-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  --radius: 16px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-theme="dark"] {
+  --card-bg: #1e1e2e;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  --card-hover-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+a,
+button,
+.post-block,
+.site-author-image,
+.links-of-author-item a {
+  transition: var(--transition);
+}
+a {
+  color: var(--brand-color);
+}
+a:hover {
+  color: var(--brand-hover);
+}
+.post-block {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 24px;
+  padding: 32px;
+  transition: var(--transition);
+}
+.post-block:hover {
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
+}
+.post-body h1,
+.post-body h2,
+.post-body h3 {
+  border-bottom: 2px solid var(--brand-color);
+  padding-bottom: 6px;
+}
+.sidebar {
+  background: transparent;
+}
+.sidebar-inner {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  margin: 12px;
+  padding: 24px 16px;
+}
+.site-author-image {
+  border: 3px solid var(--brand-color);
+  border-radius: 50%;
+  padding: 3px;
+}
+.site-author-image:hover {
+  transform: rotate(360deg);
+}
+.menu .menu-item a {
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+.menu .menu-item a:hover {
+  background: var(--brand-color);
+  color: #fff !important;
+}
+.tag-cloud a {
+  border-radius: 8px;
+  padding: 4px 12px;
+  transition: var(--transition);
+}
+.tag-cloud a:hover {
+  background: var(--brand-color) !important;
+  color: #fff !important;
+}
+.back-to-top {
+  background: var(--brand-color) !important;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(55,198,192,0.4);
+}
+.reading-progress-bar {
+  background: var(--brand-color) !important;
+}
+.highlight {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.site-meta {
+  background: linear-gradient(135deg, var(--brand-color), #667eea);
+  border-radius: var(--radius);
+  margin: 12px;
+  padding: 24px 0;
+}
+@media (max-width: 767px) {
+  .post-block {
+    padding: 20px;
+    margin-bottom: 16px;
   }
 }
