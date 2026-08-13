@@ -246,7 +246,7 @@
 <p>脚本打印出解密后的密码，我们可以继续连接到 LDAP 服务器以收集信息。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nvEfEK16^1aM4$e7AclUf8x$tRWxPWO1%lmz</span><br></pre></td></tr></table></figure>
 
-<p>让我们尝试使用 -D 标志将 <a href="mailto:&#x6c;&#100;&#97;&#x70;&#x40;&#115;&#x75;&#x70;&#112;&#x6f;&#x72;&#x74;&#46;&#104;&#x74;&#98;">ldap@support.htb</a> 作为 BindDN 绑定到 LDAP 服务器，并使用 -b 标志将 support 和 htb 指定为域组件。</p>
+<p>让我们尝试使用 -D 标志将 <a href="mailto:&#108;&#x64;&#97;&#112;&#x40;&#115;&#117;&#x70;&#x70;&#x6f;&#114;&#x74;&#x2e;&#104;&#116;&#98;">ldap@support.htb</a> 作为 BindDN 绑定到 LDAP 服务器，并使用 -b 标志将 support 和 htb 指定为域组件。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ldapsearch -H ldap://10.129.44.200 -D ldap@support.htb -w &#x27;nvEfEK16^1aM4$e7AclUf8x$tRWxPWO1%lmz&#x27; -b &quot;dc=support,dc=htb&quot; &quot;*&quot;</span><br></pre></td></tr></table></figure>
 
 <p>连接到 LDAP 服务器时，BindDN 可以被视为一种用户名或账户，我们通过它连接并提供查看和编辑 LDAP 服务器中对象的权限。</p>
